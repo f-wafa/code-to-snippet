@@ -194,6 +194,8 @@
 
   function slugify(value) {
     const slug = value
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-+|-+$/g, "")
@@ -273,6 +275,10 @@
     if (els.outputStatus.className !== className) {
       els.outputStatus.className = className;
     }
+    const dotTone = tone === "ready" ? "ready" : tone === "error" ? "error" : "muted";
+    if (els.statusDot.dataset.tone !== dotTone) {
+      els.statusDot.dataset.tone = dotTone;
+    }
     els.statusDot.classList.toggle("is-valid", tone === "ready");
   }
 
@@ -305,6 +311,7 @@
 
     fileName = `${slugify(name || "snippet")}.code-snippets`;
     els.outputFilename.textContent = fileName;
+    els.outputFilename.title = fileName;
 
     if (isReady) {
       const body = codeLines.map((line) => toSnippetText(line, keepPlaceholders));
@@ -586,6 +593,78 @@
   els.clear.addEventListener("click", clearCode);
   els.copy.addEventListener("click", copyJson);
   els.download.addEventListener("click", downloadFile);
+
+  /* ----------------------------------------------------------------
+     Theme switch (dark default, light persisted on the device)
+  ---------------------------------------------------------------- */
+
+  const root = document.documentElement;
+  const themeToggle = document.getElementById("theme-toggle");
+  const themeLabel = document.getElementById("theme-label");
+  const themeColor = document.getElementById("theme-color");
+  const THEME_COLORS = { dark: "#141517", light: "#e2e1de" };
+
+  function applyTheme(theme, persist) {
+    const dark = theme !== "light";
+    root.classList.toggle("dark", dark);
+    if (themeToggle) themeToggle.setAttribute("aria-checked", String(dark));
+    if (themeLabel) themeLabel.textContent = dark ? "Dark" : "Light";
+    if (themeColor) {
+      themeColor.setAttribute("content", dark ? THEME_COLORS.dark : THEME_COLORS.light);
+    }
+    if (persist) {
+      try {
+        localStorage.setItem("cts-theme", dark ? "dark" : "light");
+      } catch {
+        /* Storage can be unavailable in private windows; the theme still switches. */
+      }
+    }
+  }
+
+  applyTheme(root.classList.contains("dark") ? "dark" : "light", false);
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      applyTheme(root.classList.contains("dark") ? "light" : "dark", true);
+    });
+  }
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === "cts-theme") {
+      applyTheme(event.newValue === "light" ? "light" : "dark", false);
+    }
+  });
+
+  /* ----------------------------------------------------------------
+     Reference tabs (click, arrow keys, Home and End)
+  ---------------------------------------------------------------- */
+
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+
+  function selectTab(tab, moveFocus) {
+    tabs.forEach((item) => {
+      const selected = item === tab;
+      item.setAttribute("aria-selected", String(selected));
+      item.tabIndex = selected ? 0 : -1;
+      const panel = document.getElementById(item.getAttribute("aria-controls"));
+      if (panel) panel.hidden = !selected;
+    });
+    if (moveFocus) tab.focus();
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => selectTab(tab, false));
+    tab.addEventListener("keydown", (event) => {
+      let next = null;
+      if (event.key === "ArrowRight") next = tabs[(index + 1) % tabs.length];
+      else if (event.key === "ArrowLeft") next = tabs[(index - 1 + tabs.length) % tabs.length];
+      else if (event.key === "Home") next = tabs[0];
+      else if (event.key === "End") next = tabs[tabs.length - 1];
+      if (!next) return;
+      event.preventDefault();
+      selectTab(next, true);
+    });
+  });
 
   els.code.value = SAMPLE.code;
   update();

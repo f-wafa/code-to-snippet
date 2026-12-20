@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T00:00:00.000Z",
+  "title": "Design System: Code to Snippet",
+  "extensions": {
+    "colorMeta": {
+      "primary-light": {
+        "role": "primary",
+        "displayName": "Safety Orange, Light",
+        "tonalRamp": ["#2b0c02", "#4a1604", "#732308", "#9a2f0a", "#c2410c", "#dc5a26", "#ee8a5f", "#f9c6ad"]
+      },
+      "primary-dark": {
+        "role": "primary",
+        "displayName": "Safety Orange, Dark",
+        "tonalRamp": ["#2b1206", "#4a1e0a", "#732f0e", "#a44212", "#d4622a", "#ff8a4c", "#ffad7e", "#ffd8bf"]
+      },
+      "canvas-light": {
+        "role": "neutral",
+        "displayName": "Titanium Canvas, Light",
+        "tonalRamp": ["#121314", "#1a1b1d", "#4f5052", "#85868a", "#b5b5b6", "#d0cfcd", "#e2e1de", "#f5f4f2"]
+      },
+      "canvas-dark": {
+        "role": "neutral",
+        "displayName": "Charcoal Canvas, Dark",
+        "tonalRamp": ["#0b0c0d", "#141517", "#1c1d20", "#292a2e", "#4b4d52", "#777980", "#b6b7bb", "#e6e6e3"]
+      },
+      "faceplate-light": {
+        "role": "surface",
+        "displayName": "Titanium Faceplate, Light",
+        "tonalRamp": ["#2a2a29", "#4d4c4b", "#7a7977", "#a3a2a0", "#c4c3c0", "#dcdbd8", "#efeeec", "#fbfaf8"]
+      },
+      "faceplate-dark": {
+        "role": "surface",
+        "displayName": "Charcoal Faceplate, Dark",
+        "tonalRamp": ["#0f1012", "#16171a", "#1d1e21", "#27282c", "#3d3f44", "#66686f", "#a8a9ad", "#e6e6e3"]
+      },
+      "ink-light": {
+        "role": "neutral",
+        "displayName": "Titanium Ink, Light",
+        "tonalRamp": ["#1a1b1d", "#2f3033", "#4c4e52", "#6e7075", "#96989d", "#bfc0c3", "#e2e1de", "#ffffff"]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Charcoal Ink, Dark",
+        "tonalRamp": ["#141517", "#2a2b2f", "#47494e", "#6b6d73", "#92949a", "#bcbdc1", "#e6e6e3", "#ffffff"]
+      },
+      "accent-light": {
+        "role": "accent",
+        "displayName": "Active Accent, Light",
+        "tonalRamp": ["#3d1500", "#6b2603", "#9a3808", "#c94e12", "#e7793f", "#f3a37d", "#f3d9cb", "#fff6f0"]
+      },
+      "accent-dark": {
+        "role": "accent",
+        "displayName": "Active Accent, Dark",
+        "tonalRamp": ["#1f0d05", "#3a2a20", "#5c3a27", "#8a4c2c", "#c26a36", "#ff8a4c", "#ffb48d", "#ffd2b8"]
+      },
+      "fault-light": {
+        "role": "error",
+        "displayName": "Fault, Light",
+        "tonalRamp": ["#2b0705", "#4d0f0b", "#781812", "#9f1f16", "#b42318", "#d94a3e", "#ee8d85", "#fbd2ce"]
+      },
+      "ready-dark": {
+        "role": "success",
+        "displayName": "Ready, Dark",
+        "tonalRamp": ["#06170c", "#0c2c17", "#154d28", "#20733c", "#359a54", "#5fcf86", "#95e2b1", "#d0f5de"]
+      },
+      "display-canvas": {
+        "role": "neutral",
+        "displayName": "Display Canvas",
+        "tonalRamp": ["#08090a", "#0b0c0e", "#0f1012", "#16171a", "#1f2125", "#34373d", "#70747c", "#dcdcd8"]
+      },
+      "display-text": {
+        "role": "neutral",
+        "displayName": "Display Text",
+        "tonalRamp": ["#16171a", "#34363b", "#55585e", "#7a7d83", "#9ea0a5", "#c0c1c2", "#dcdcd8", "#f4f4f0"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "One hero headline per page in the masthead." },
+      "h1": { "displayName": "H1", "purpose": "Reserved base heading role; the masthead uses Display." },
+      "h2": { "displayName": "H2", "purpose": "Section headlines paired with a copy column." },
+      "h3": { "displayName": "H3", "purpose": "Card titles, step titles, and the generated filename." },
+      "body": { "displayName": "Body", "purpose": "Prose at 16px, capped at 62ch." },
+      "small": { "displayName": "Small", "purpose": "Card subtitles, helper copy, toggle text, and paragraph copy." },
+      "label": { "displayName": "Label", "purpose": "Mono uppercase machine-facing labels: part codes, section bars, spec keys, form labels, badges." },
+      "mono": { "displayName": "Mono", "purpose": "Spec values, footer metadata, table cell code, and editor text." }
+    },
+    "shadows": [
+      {
+        "name": "shadow-sm",
+        "value": "0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 -1px 0 rgba(26, 27, 29, 0.18) inset",
+        "purpose": "Resting cards, header, footer, table wraps, tabs, toggle thumb, and theme thumb in light mode. Dark mode uses 0 1px 0 rgba(255,255,255,0.08) inset, 0 -1px 0 rgba(0,0,0,0.5) inset."
+      },
+      {
+        "name": "shadow-md",
+        "value": "0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 -1px 0 rgba(26, 27, 29, 0.22) inset, 0 6px 14px -6px rgba(26, 27, 29, 0.28)",
+        "purpose": "The single raised masthead faceplate only. Dark mode uses 0 1px 0 rgba(255,255,255,0.1) inset, 0 -1px 0 rgba(0,0,0,0.55) inset, 0 8px 16px -8px rgba(0,0,0,0.7)."
+      },
+      {
+        "name": "shadow-lg",
+        "value": "0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 -1px 0 rgba(0, 0, 0, 0.6) inset, 0 32px 64px -16px rgba(0, 0, 0, 0.85)",
+        "purpose": "Social preview image panel."
+      },
+      {
+        "name": "input-recess",
+        "value": "inset 0 2px 3px rgba(0, 0, 0, 0.12)",
+        "purpose": "Recessed inputs and selects."
+      },
+      {
+        "name": "display-focus",
+        "value": "inset 0 0 0 2px #ff8a4c",
+        "purpose": "Focus ring inside the recessed code display."
+      }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(0.2, 0, 0, 1)", "purpose": "Default hover, focus, color, border, and control travel transitions." },
+      { "name": "ease-out", "value": "cubic-bezier(0.1, 0.9, 0.2, 1)", "purpose": "Card border and shadow settling." },
+      { "name": "ease-in", "value": "cubic-bezier(0.6, 0, 1, 0.8)", "purpose": "Defined exit curve; unused in current UI." },
+      { "name": "duration-instant", "value": "60ms", "purpose": "Toggle thumbs and theme switch thumb." },
+      { "name": "duration-fast", "value": "110ms", "purpose": "Hover, focus, color, borders, and FAQ plus/minus icon." },
+      { "name": "duration-base", "value": "200ms", "purpose": "Card border and shadow transitions." },
+      { "name": "duration-slow", "value": "360ms", "purpose": "Defined slow step; unused in current UI." }
+    ],
+    "breakpoints": [
+      { "name": "wide", "value": "1024px" },
+      { "name": "layout", "value": "960px" },
+      { "name": "header", "value": "860px" },
+      { "name": "compact", "value": "640px" },
+      { "name": "phone", "value": "420px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary-dark",
+      "description": "Single safety-orange action per view (Download) with a machined bevel and 2px press travel.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\"><path d=\"M12 4v11\"/><path d=\"m7.5 10.5 4.5 4.5 4.5-4.5\"/><path d=\"M4.5 17.5v1a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1\"/></svg>Download</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 1px solid #b65322; border-radius: 4px; background: #ff8a4c; color: #1a0d04; font-family: \"Mona Sans\", ui-sans-serif, system-ui, sans-serif; font-size: 15px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -2px 0 rgba(0,0,0,0.25); transition: background-color 110ms cubic-bezier(0.2,0,0,1), box-shadow 110ms cubic-bezier(0.2,0,0,1), transform 110ms cubic-bezier(0.2,0,0,1); } .ds-btn-primary:hover:not(:disabled) { background: #ff985f; } .ds-btn-primary:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(0,0,0,0.3); } .ds-btn-primary:focus-visible { outline: 2px solid #ff8a4c; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; } .ds-icon { width: 18px; height: 18px; flex: none; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary-dark",
+      "description": "Neutral metal action (Copy) with bevel, accent hover, and copied state.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">Copy</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 1px solid rgba(255,255,255,0.12); border-radius: 4px; background: #2e2f34; color: #e6e6e3; font-family: \"Mona Sans\", ui-sans-serif, system-ui, sans-serif; font-size: 15px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 -1px 0 rgba(0,0,0,0.5) inset; transition: background-color 110ms cubic-bezier(0.2,0,0,1), color 110ms cubic-bezier(0.2,0,0,1), transform 110ms cubic-bezier(0.2,0,0,1); } .ds-btn-secondary:hover:not(:disabled) { background: #3a2a20; color: #ffd2b8; } .ds-btn-secondary:active:not(:disabled) { transform: translateY(2px); box-shadow: none; } .ds-btn-secondary:focus-visible { outline: 2px solid #ff8a4c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Low-emphasis inline action (Load example, Clear) that fills with muted metal on hover.",
+      "html": "<button class=\"ds-btn-ghost\" type=\"button\">Load example</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 12px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: #a3a5aa; font-family: \"Mona Sans\", ui-sans-serif, system-ui, sans-serif; font-size: 15px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 110ms cubic-bezier(0.2,0,0,1), color 110ms cubic-bezier(0.2,0,0,1); } .ds-btn-ghost:hover:not(:disabled) { background: #292a2e; color: #e6e6e3; } .ds-btn-ghost:active:not(:disabled) { background: #2e2f34; } .ds-btn-ghost:focus-visible { outline: 2px solid #ff8a4c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input-dark",
+      "description": "Recessed 44px field in Geist Mono with mono uppercase label and orange focus ring.",
+      "html": "<label class=\"ds-field\" for=\"ds-snippet-name\"><span class=\"ds-label\">Snippet name</span><input class=\"ds-input\" id=\"ds-snippet-name\" type=\"text\" value=\"Greeting function\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; } .ds-label { font-family: \"Geist Mono\", ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #a3a5aa; } .ds-input { display: block; width: 100%; height: 44px; padding: 0 14px; border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; background: #292a2e; color: #e6e6e3; font-family: \"Geist Mono\", ui-monospace, monospace; font-size: 14px; outline: none; box-shadow: inset 0 2px 3px rgba(0,0,0,0.12); box-sizing: border-box; transition: border-color 110ms cubic-bezier(0.2,0,0,1), box-shadow 110ms cubic-bezier(0.2,0,0,1); } .ds-input:hover:not(:focus) { border-color: #e6e6e3; } .ds-input:focus, .ds-input:focus-visible { border-color: #ff8a4c; box-shadow: 0 0 0 2px #141517, 0 0 0 4px #ff8a4c; }"
+    },
+    {
+      "name": "Reference Tab",
+      "kind": "custom",
+      "refersTo": "tab-active-dark",
+      "description": "Square 44px tab in a 4px bordered strip; selected tab is safety orange, with roving focus.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\" aria-label=\"Snippet syntax reference\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\" type=\"button\">Placeholders</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\" type=\"button\">Escaping</button></div>",
+      "css": ".ds-tabs { display: inline-flex; border: 1px solid rgba(255,255,255,0.12); border-radius: 4px; overflow: hidden; background: #1d1e21; box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 -1px 0 rgba(0,0,0,0.5) inset; } .ds-tab { height: 44px; padding: 0 18px; border: 0; border-right: 1px solid rgba(255,255,255,0.12); border-radius: 0; background: #1d1e21; color: #a3a5aa; font-family: \"Mona Sans\", ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: color 110ms cubic-bezier(0.2,0,0,1), background-color 110ms cubic-bezier(0.2,0,0,1); } .ds-tab:last-child { border-right: 0; } .ds-tab:hover:not([aria-selected=\"true\"]) { background: #292a2e; color: #e6e6e3; } .ds-tab[aria-selected=\"true\"] { background: #ff8a4c; color: #1a0d04; box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -2px 0 rgba(0,0,0,0.25); } .ds-tab:focus-visible { outline: 2px solid #ff8a4c; outline-offset: -3px; }"
+    },
+    {
+      "name": "Titanium Faceplate Card",
+      "kind": "card",
+      "refersTo": "card-faceplate-dark",
+      "description": "Raised brushed-metal instrument faceplate with head lamp, model number, name, and ruled spec list.",
+      "html": "<section class=\"ds-faceplate\" aria-label=\"Unit specification\"><div class=\"ds-faceplate-head\"><span class=\"ds-label\">Unit specification</span><span class=\"ds-state\"><i class=\"ds-lamp\"></i><span class=\"ds-label\">Local</span></span></div><div class=\"ds-faceplate-id\"><div class=\"ds-model\">CTS-100</div><div class=\"ds-name\">Snippet converter</div></div><dl class=\"ds-specs\"><div><dt>Input</dt><dd>Plain code</dd></div><div><dt>Output</dt><dd>.code-snippets JSON</dd></div><div><dt>Runtime</dt><dd>Browser only</dd></div><div><dt>Network</dt><dd>None</dd></div></dl></section>",
+      "css": ".ds-faceplate { padding: 24px; border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; background-color: #1d1e21; background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.045) 0, rgba(255,255,255,0.045) 1px, rgba(0,0,0,0.08) 1px, rgba(0,0,0,0.08) 3px); box-shadow: 0 1px 0 rgba(255,255,255,0.1) inset, 0 -1px 0 rgba(0,0,0,0.55) inset, 0 8px 16px -8px rgba(0,0,0,0.7); } .ds-faceplate-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.12); } .ds-label { font-family: \"Geist Mono\", ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #a3a5aa; } .ds-state { display: inline-flex; align-items: center; gap: 8px; } .ds-lamp { width: 8px; height: 8px; border-radius: 50%; background: #5fcf86; box-shadow: 0 0 0 1px rgba(0,0,0,0.55); } .ds-faceplate-id { padding: 16px 0 14px; } .ds-model { font-family: \"Geist Mono\", ui-monospace, monospace; font-size: 24px; font-weight: 500; letter-spacing: 0.04em; color: #e6e6e3; } .ds-name { margin-top: 6px; font-family: \"Mona Sans\", ui-sans-serif, system-ui, sans-serif; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; color: #a3a5aa; } .ds-specs { margin: 0; border-top: 1px solid rgba(255,255,255,0.12); } .ds-specs > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.12); } .ds-specs > div:last-child { padding-bottom: 0; border-bottom: 0; } .ds-specs dt { font-family: \"Geist Mono\", ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #a3a5aa; } .ds-specs dd { margin: 0; font-family: \"Geist Mono\", ui-monospace, monospace; font-size: 13px; color: #e6e6e3; text-align: right; }"
+    },
+    {
+      "name": "Instrument Display Editor",
+      "kind": "custom",
+      "refersTo": "editor-display",
+      "description": "Recessed dark code readout with 56px gutter, line numbers, syntax-highlighted JSON, and inset orange focus ring; stays dark in both themes.",
+      "html": "<div class=\"ds-editor\"><div class=\"ds-gutter\"><span>1</span><span>2</span><span>3</span><span>4</span></div><div class=\"ds-viewport\" tabindex=\"0\"><pre class=\"ds-code\"><span class=\"ds-punct\">{</span>\n  <span class=\"ds-key\">\"Greeting function\"</span><span class=\"ds-punct\">: {</span>\n    <span class=\"ds-key\">\"prefix\"</span><span class=\"ds-punct\">: </span><span class=\"ds-string\">\"greet\"</span><span class=\"ds-punct\">,</span>\n    <span class=\"ds-key\">\"scope\"</span><span class=\"ds-punct\">: </span><span class=\"ds-string\">\"javascript\"</span>\n  <span class=\"ds-punct\">}</span>\n<span class=\"ds-punct\">}</span></pre></div></div>",
+      "css": ".ds-editor { display: grid; grid-template-columns: 56px minmax(0, 1fr); height: 300px; overflow: hidden; background: #0f1012; box-shadow: inset 0 0 0 0 transparent; transition: box-shadow 110ms cubic-bezier(0.2,0,0,1); } .ds-editor:focus-within { box-shadow: inset 0 0 0 2px #ff8a4c; } .ds-gutter { display: flex; flex-direction: column; padding: 16px 10px 16px 8px; background: #0b0c0e; border-right: 1px solid rgba(255,255,255,0.08); font-family: \"Geist Mono\", ui-monospace, monospace; font-size: 13px; line-height: 1.65; color: #8f9299; text-align: right; user-select: none; } .ds-viewport { overflow: auto; } .ds-code { margin: 0; padding: 16px 24px 16px 12px; color: #dcdcd8; font-family: \"Geist Mono\", ui-monospace, monospace; font-size: 13px; line-height: 1.65; white-space: pre; } .ds-key { color: #9fb6d2; } .ds-string { color: #8fd3a4; } .ds-punct { color: #a3a5aa; }"
+    },
+    {
+      "name": "Section Bar",
+      "kind": "custom",
+      "description": "Datasheet section opener: 2px foreground top rule, mono model code, section name, flexible rule, and note.",
+      "html": "<div class=\"ds-section-bar\"><span class=\"ds-code\">CTS-200</span><span class=\"ds-name\">Converter</span><span class=\"ds-rule\"></span><span class=\"ds-note\">Live output</span></div>",
+      "css": ".ds-section-bar { display: flex; align-items: center; gap: 12px; padding-top: 10px; border-top: 2px solid #e6e6e3; font-family: \"Geist Mono\", ui-monospace, monospace; font-size: 11px; font-weight: 500; line-height: 1.3; letter-spacing: 0.12em; text-transform: uppercase; } .ds-code { color: #e6e6e3; flex: none; } .ds-name, .ds-note { color: #a3a5aa; flex: none; } .ds-rule { flex: 1 1 auto; height: 1px; background: rgba(255,255,255,0.12); }"
+    },
+    {
+      "name": "Spec Table",
+      "kind": "custom",
+      "description": "Mono spec table inside a brushed card wrap with 2px top rule, 40px headers, 44px rows, and accent hover.",
+      "html": "<div class=\"ds-table-wrap\"><table class=\"ds-table\"><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$1</code></td><td>Tab stop</td></tr><tr><td><code>${1:name}</code></td><td>Placeholder with default</td></tr><tr><td><code>$TM_FILENAME</code></td><td>Current file name</td></tr></tbody></table></div>",
+      "css": ".ds-table-wrap { overflow-x: auto; border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; background-color: #1d1e21; background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.045) 0, rgba(255,255,255,0.045) 1px, rgba(0,0,0,0.08) 1px, rgba(0,0,0,0.08) 3px); box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 -1px 0 rgba(0,0,0,0.5) inset; } .ds-table { width: 100%; border-collapse: collapse; border-top: 2px solid #e6e6e3; font-family: \"Geist\", ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-variant-numeric: tabular-nums; } .ds-table th { height: 40px; padding: 0 16px; text-align: left; font-family: \"Geist Mono\", ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #e6e6e3; border-bottom: 1px solid #e6e6e3; white-space: nowrap; } .ds-table td { height: 44px; padding: 0 16px; border-bottom: 1px solid rgba(255,255,255,0.12); color: #e6e6e3; transition: background-color 110ms cubic-bezier(0.2,0,0,1), color 110ms cubic-bezier(0.2,0,0,1); } .ds-table tbody tr:last-child td { border-bottom: 0; } .ds-table tbody tr:hover td { background: #3a2a20; color: #ffd2b8; } .ds-table td code { font-family: \"Geist Mono\", ui-monospace, monospace; font-size: 13px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Titanium Deck",
+    "overview": "Code to Snippet is presented as the faceplate and readout of a well-made instrument. The owner supplied the Titanium Deck design system as binding direction, and this build turns it into a working browser tool: brushed metal surfaces with a 1px vertical grain, two-tone beveled edges instead of soft drop shadows, model codes on every section and card (CTS-100, CTS-200, CTS-120, CTS-130), Geist Mono spec tables, and a recessed dark code display that stays dark in both themes like an instrument readout.\n\nThe shipped theme is dark by default (class=\"dark\" on <html>), with a working light theme toggle. Light mode returns to the warm grey titanium of the source system; dark mode is charcoal titanium. Both modes use the same structure, type, spacing, and lamp colors, and the orange shown in the light and dark tokens is the only chromatic accent in the interface. Every value below mirrors assets/styles.css; if a value is not in the stylesheet, it does not belong in the UI.",
+    "keyCharacteristics": [
+      "Brushed vertical grain (--brushed) on the header, cards, faceplate, table wraps, footer, and mobile nav",
+      "Two-tone bevels: white highlight on the top edge, dark line on the bottom edge",
+      "Mono part numbers (CTS-100 to CTS-500) and 2px top rules open each section",
+      "One safety orange per view: the Download primary action, the selected reference tab, and the focus ring; lamps carry status color",
+      "Recessed dark code display (#0f1012) with its own fixed palette in both themes",
+      "Detent motion only: 60ms, 110ms, 200ms, 360ms, no spring, no bounce, no decorative scroll reveals"
+    ],
+    "rules": [
+      {
+        "name": "The Orange Is an Indicator Rule",
+        "body": "Safety orange marks one primary action (Download), the active tab, and focus; it is never used for decoration, illustration, or large fills. Lamps carry green, red, or muted grey instead.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Display Rule",
+        "body": "The code editors are recessed dark displays in both themes. Never lighten the editor background for light mode; let the surrounding metal change while the readout stays dark.",
+        "section": "colors"
+      },
+      {
+        "name": "The Neutral Grain Rule",
+        "body": "The brushed grain stays neutral grey in both themes. It never takes a color tint.",
+        "section": "colors"
+      },
+      {
+        "name": "The Spec-Sheet Label Rule",
+        "body": "Mono uppercase labels are reserved for machine-facing data: part numbers, section codes, spec keys, form labels, and table headers. Prose is always Geist; it never wears mono as a costume.",
+        "section": "typography"
+      },
+      {
+        "name": "The Machined Bevel Rule",
+        "body": "Resting cards use the bevel-only --shadow-sm, never a soft drop shadow. Reserve --shadow-md for the single raised faceplate and --shadow-lg for the social image.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep dark as the default theme (class=\"dark\" on <html>) and persist the user's light choice in localStorage under cts-theme, applied by the inline head script before first paint.",
+      "Do use safety orange (#c2410c light, #ff8a4c dark) for exactly one primary action, the active tab, focus rings, and selection.",
+      "Do use --brushed plus --shadow-sm on resting cards, keeping --shadow-md for the single faceplate and --shadow-lg for the social image.",
+      "Do keep the code display dark (#0f1012) in both themes with the fixed syntax palette.",
+      "Do use Geist Mono for model numbers, section bars, part codes, form labels, specs, tables, and code, at 10 to 13px (24px only for the faceplate model number).",
+      "Do keep every interactive target at 44px minimum and give every control a visible :focus-visible ring.",
+      "Do cap radii at 8px; use 2px for badges and chips, 4px for controls, 6px for cards, and full only for pills and lamps.",
+      "Do keep motion to 60ms, 110ms, 200ms, or 360ms with the three token curves and honor prefers-reduced-motion: reduce."
+    ],
+    "donts": [
+      "Don't use orange for decoration, illustration, gradients, or large backgrounds.",
+      "Don't lighten the editor display in light mode or give editors rounded inner corners.",
+      "Don't add blurred drop shadows to resting cards or use glow effects.",
+      "Don't round beyond 8px except pills, toggles, and 8px lamps; never make buttons or cards capsule-shaped.",
+      "Don't set headings in lowercase-only or wide tracking; keep them tight (-0.035em display, -0.02em h2).",
+      "Don't use any font weights beyond Mona Sans 600/700, Geist 400/500/600, and Geist Mono 400/500.",
+      "Don't tint the brushed grain with hue; it stays neutral grey in both themes.",
+      "Don't animate with spring or bounce, and don't add decorative scroll reveals; the dials are ENERGY 2 / RHYTHM 2 / MOTION 1.",
+      "Don't invent statistics, testimonials, or claims; the only numbers shown are computed line and character counts and real escape examples."
+    ]
+  }
+}

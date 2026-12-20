@@ -4,148 +4,396 @@
 <meta charset="utf-8">
 <title>Code to Snippet: social preview</title>
 <style>
+  @font-face {
+    font-family: "Mona Sans";
+    font-style: normal;
+    font-weight: 600 700;
+    font-stretch: 100%;
+    font-display: block;
+    src: url("../assets/fonts/mona-sans-latin.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Geist";
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: block;
+    src: url("../assets/fonts/geist-latin.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Geist Mono";
+    font-style: normal;
+    font-weight: 400 500;
+    font-display: block;
+    src: url("../assets/fonts/geist-mono-latin.woff2") format("woff2");
+  }
+
+  :root {
+    --font-display: "Mona Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+    --background: #141517;
+    --foreground: #e6e6e3;
+    --card: #1d1e21;
+    --muted: #292a2e;
+    --muted-foreground: #a3a5aa;
+    --primary: #ff8a4c;
+    --primary-foreground: #1a0d04;
+    --accent: #3a2a20;
+    --accent-foreground: #ffd2b8;
+    --border: rgba(255, 255, 255, 0.12);
+    --secondary: #2e2f34;
+    --success: #5fcf86;
+    --brushed: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0, rgba(255, 255, 255, 0.045) 1px, rgba(0, 0, 0, 0.08) 1px, rgba(0, 0, 0, 0.08) 3px);
+    --shadow-sm: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 -1px 0 rgba(0, 0, 0, 0.5) inset;
+    --shadow-lg: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 -1px 0 rgba(0, 0, 0, 0.6) inset, 0 32px 64px -16px rgba(0, 0, 0, 0.85);
+    --dt-bg: #0f1012;
+    --dt-gutter: #0b0c0e;
+    --dt-text: #dcdcd8;
+    --dt-muted: #8f9299;
+    --dt-key: #9fb6d2;
+    --dt-string: #8fd3a4;
+    --dt-punct: #a3a5aa;
+  }
+
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+
   body {
+    position: relative;
     width: 1200px;
     height: 630px;
     overflow: hidden;
-    background:
-      radial-gradient(900px 420px at 22% -10%, #e8edff 0%, rgba(232, 237, 255, 0) 68%),
-      #f6f7f9;
-    color: #15171c;
-    font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+    background: var(--brushed), var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
   }
 
   .frame {
     position: relative;
     display: grid;
-    grid-template-columns: 1fr 512px;
-    gap: 56px;
+    grid-template-columns: minmax(0, 1fr) 520px;
+    gap: 48px;
     height: 100%;
-    padding: 58px 64px 0;
+    padding: 52px 64px 0;
   }
 
-  .brand { display: flex; align-items: center; gap: 14px; }
-  .brand img { display: block; width: 46px; height: 46px; border-radius: 12px; }
-  .wordmark { font-size: 22px; font-weight: 650; letter-spacing: -0.02em; }
-  .wordmark span { margin: 0 6px; color: #9aa1ae; font-weight: 400; }
+  /* Left column */
 
-  .eyebrow {
-    display: flex; align-items: center; gap: 9px;
-    margin: 46px 0 16px;
-    color: #6b7280; font-size: 14px; font-weight: 650;
-    letter-spacing: 0.12em; text-transform: uppercase;
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
-  .dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: #2f5bea; box-shadow: 0 0 0 4px #eef2ff;
+
+  .brand img {
+    display: block;
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+  }
+
+  .brand-lockup {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    line-height: 1;
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .brand-model {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: var(--muted-foreground);
+  }
+
+  .rule {
+    width: 44px;
+    height: 2px;
+    margin: 46px 0 22px;
+    background: var(--foreground);
   }
 
   h1 {
     margin: 0;
-    font-size: 78px; line-height: 1.02; font-weight: 700;
-    letter-spacing: -0.045em;
+    font-family: var(--font-display);
+    font-size: 74px;
+    line-height: 0.98;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    color: var(--foreground);
   }
-  h1 em { font-style: normal; color: #2f5bea; }
 
   .lede {
-    max-width: 480px;
+    max-width: 440px;
     margin: 22px 0 0;
-    color: #3d424d; font-size: 20px; line-height: 1.5;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--muted-foreground);
   }
 
-  .chips { display: flex; gap: 10px; margin-top: 26px; }
-  .chip {
-    padding: 8px 15px; border: 1px solid #e4e6ea; border-radius: 999px;
-    background: #fff; color: #3d424d; font-size: 14px; font-weight: 500;
+  .spec-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    white-space: nowrap;
   }
 
-  .card {
+  .spec-line i {
+    display: block;
+    width: 1px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  /* Converter faceplate */
+
+  .faceplate {
     align-self: center;
-    margin-top: 4px;
-    border-radius: 18px;
+    margin-top: -8px;
+    background: var(--brushed), var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: var(--shadow-lg);
     overflow: hidden;
-    background: #15171c;
-    box-shadow: 0 26px 50px -30px rgba(16, 24, 40, 0.55), 0 2px 6px rgba(16, 24, 40, 0.12);
-    font-family: Consolas, "Cascadia Code", monospace;
   }
-  .card-head {
-    display: flex; align-items: center; gap: 8px;
-    padding: 13px 18px;
-    background: #191c22;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    color: #8b93a3; font-size: 13.5px;
-  }
-  .dots { display: flex; gap: 5px; margin-right: 6px; }
-  .dots i { width: 8px; height: 8px; border-radius: 50%; background: #3a4050; }
-  .card-head .ok { margin-left: auto; display: flex; align-items: center; gap: 6px; color: #6f7d92; }
-  .card-head .ok i { width: 7px; height: 7px; border-radius: 50%; background: #1f9d67; }
 
-  .code { padding: 16px 18px 20px; color: #d6dae2; font-size: 14.5px; line-height: 24px; }
-  .row { display: flex; gap: 16px; }
-  .ln { width: 22px; flex: none; text-align: right; color: #5b6474; }
-  .k { color: #a9c4ff; }
-  .s { color: #b9dfa8; }
-  .p { color: #7e8798; }
+  .display-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 52px;
+    padding: 0 14px;
+    background: var(--brushed), var(--card);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .lamp {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55);
+    flex: none;
+  }
+
+  .head-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1 1 auto;
+    line-height: 1.15;
+  }
+
+  .part {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: var(--muted-foreground);
+  }
+
+  .filename {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--foreground);
+    white-space: nowrap;
+  }
+
+  .btn-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 4px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border: 1px solid #b65726;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    flex: none;
+  }
+
+  .btn-download svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .editor {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    background: var(--dt-bg);
+  }
+
+  .gutter {
+    padding: 14px 9px 14px 0;
+    background: var(--dt-gutter);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 21px;
+    color: var(--dt-muted);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .code {
+    padding: 14px 14px 14px 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 21px;
+    color: var(--dt-text);
+    white-space: pre;
+    overflow: hidden;
+  }
+
+  .k { color: var(--dt-key); }
+  .s { color: var(--dt-string); }
+  .p { color: var(--dt-punct); }
 
   .foot {
-    position: absolute; left: 64px; right: 64px; bottom: 0;
-    display: flex; justify-content: space-between; align-items: center;
-    height: 62px;
-    border-top: 1px solid #e4e6ea;
-    color: #6b7280; font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 38px;
+    padding: 0 14px;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1;
+    color: var(--muted-foreground);
+    white-space: nowrap;
   }
-  .foot .url { font-family: Consolas, monospace; letter-spacing: -0.01em; }
+
+  .foot .ready {
+    color: var(--foreground);
+    font-weight: 500;
+  }
+
+  /* Image footer */
+
+  .image-foot {
+    position: absolute;
+    left: 64px;
+    right: 64px;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground);
+  }
+
+  .image-foot .url {
+    letter-spacing: 0;
+    color: var(--foreground);
+  }
 </style>
 </head>
 <body>
   <div class="frame">
     <div>
       <div class="brand">
-        <img src="../assets/logo.svg" width="46" height="46" alt="">
-        <span class="wordmark">code<span>&rarr;</span>snippet</span>
+        <img src="../assets/logo.svg" width="42" height="42" alt="">
+        <div class="brand-lockup">
+          <span class="brand-name">Code to Snippet</span>
+          <span class="brand-model">CTS-100</span>
+        </div>
       </div>
 
-      <div class="eyebrow"><span class="dot"></span>VS Code snippet generator</div>
-      <h1>Plain code in.<br><em>Snippet out.</em></h1>
+      <div class="rule"></div>
+      <h1>Plain code in.<br>Snippet out.</h1>
       <p class="lede">Turn plain code into a ready-to-use VS Code snippet. Copy the JSON or download a .code-snippets file.</p>
-      <div class="chips">
-        <span class="chip">Runs locally</span>
-        <span class="chip">No sign-up</span>
-        <span class="chip">VS Code ready</span>
+      <div class="spec-line">
+        <span>Runs locally</span><i></i>
+        <span>No sign-up</span><i></i>
+        <span>VS Code ready</span>
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-head">
-        <span class="dots"><i></i><i></i><i></i></span>
-        greeting-function.code-snippets
-        <span class="ok"><i></i>valid</span>
+    <div class="faceplate">
+      <div class="display-head">
+        <span class="lamp"></span>
+        <span class="head-meta">
+          <span class="part">CTS-130</span>
+          <span class="filename">greeting-function.code-snippets</span>
+        </span>
+        <span class="btn-download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 4v11"/>
+            <path d="m7.5 10.5 4.5 4.5 4.5-4.5"/>
+            <path d="M4.5 17.5v1a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1"/>
+          </svg>
+          Download
+        </span>
       </div>
-      <div class="code">
-        <div class="row"><span class="ln">1</span><span class="p">{</span></div>
-        <div class="row"><span class="ln">2</span><span><span class="k">"Greeting function"</span><span class="p">: {</span></span></div>
-        <div class="row"><span class="ln">3</span><span>&nbsp;&nbsp;<span class="k">"prefix"</span><span class="p">: </span><span class="s">"greet"</span><span class="p">,</span></span></div>
-        <div class="row"><span class="ln">4</span><span>&nbsp;&nbsp;<span class="k">"body"</span><span class="p">: [</span></span></div>
-        <div class="row"><span class="ln">5</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"function greet(name) {"</span><span class="p">,</span></span></div>
-        <div class="row"><span class="ln">6</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"  console.log(\"Hello, \" + name);"</span><span class="p">,</span></span></div>
-        <div class="row"><span class="ln">7</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"}"</span><span class="p">,</span></span></div>
-        <div class="row"><span class="ln">8</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">""</span><span class="p">,</span></span></div>
-        <div class="row"><span class="ln">9</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"greet(\"World\");"</span></span></div>
-        <div class="row"><span class="ln">10</span><span>&nbsp;&nbsp;<span class="p">],</span></span></div>
-        <div class="row"><span class="ln">11</span><span>&nbsp;&nbsp;<span class="k">"scope"</span><span class="p">: </span><span class="s">"javascript"</span></span></div>
-        <div class="row"><span class="ln">12</span><span class="p">}</span></div>
-        <div class="row"><span class="ln">13</span><span class="p">}</span></div>
+
+      <div class="editor">
+        <div class="gutter">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16</div>
+        <div class="code"><span class="p">{</span>
+  <span class="k">"Greeting function"</span><span class="p">: {</span>
+    <span class="k">"prefix"</span><span class="p">: </span><span class="s">"greet"</span><span class="p">,</span>
+    <span class="k">"body"</span><span class="p">: [</span>
+      <span class="s">"function greet(name) {"</span><span class="p">,</span>
+      <span class="s">"  const message = \"Hello, \" + name + \"!\";"</span><span class="p">,</span>
+      <span class="s">""</span><span class="p">,</span>
+      <span class="s">"  console.log(message);"</span><span class="p">,</span>
+      <span class="s">"}"</span><span class="p">,</span>
+      <span class="s">""</span><span class="p">,</span>
+      <span class="s">"greet(\"World\");"</span>
+    <span class="p">],</span>
+    <span class="k">"description"</span><span class="p">: </span><span class="s">"Log a friendly greeting"</span><span class="p">,</span>
+    <span class="k">"scope"</span><span class="p">: </span><span class="s">"javascript"</span>
+  <span class="p">}</span>
+<span class="p">}</span></div>
+      </div>
+
+      <div class="foot">
+        <span class="ready">Ready to copy or download.</span>
+        <span>VS Code JSON</span>
       </div>
     </div>
   </div>
 
-  <div class="foot">
+  <div class="image-foot">
     <span class="url">f-wafa.github.io/code-to-snippet</span>
-    <span>Open source &middot; MIT</span>
+    <span>Runs locally &middot; MIT licensed</span>
   </div>
 </body>
 </html>
