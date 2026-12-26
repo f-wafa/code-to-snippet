@@ -2,10 +2,11 @@
   "name": "code-to-snippet",
   "version": "1.0.0",
   "private": true,
-  "description": "Convert plain code into VS Code snippets in the browser.",
+  "description": "Convert plain code into snippets for VS Code, Sublime Text, JetBrains IDEs, and Neovim LuaSnip in the browser.",
   "scripts": {
     "start": "node server.js",
-    "og": "node tools/generate-og.js"
+    "og": "node tools/generate-og.js",
+    "test": "node --test"
   },
   "license": "MIT"
 }

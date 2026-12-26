@@ -1085,14 +1085,31 @@ html:not(.dark) .theme-option--light {
 }
 
 .settings-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px 24px;
   margin-top: var(--space-6);
   padding-top: 20px;
   border-top: 1px solid var(--border);
+}
+
+.format-field {
+  width: 100%;
+  max-width: 320px;
+}
+
+.settings-foot .toggle {
+  align-self: end;
+  justify-self: start;
+}
+
+.settings-foot .micro {
+  align-self: end;
+  justify-self: end;
+  max-width: 32ch;
+  padding-bottom: 10px;
+  text-align: right;
 }
 
 .toggle {
@@ -1193,6 +1210,24 @@ html:not(.dark) .theme-option--light {
   padding: 0;
   overflow: hidden;
   min-width: 0;
+}
+
+/* Let both screens grow together when the output card grows a notes row. */
+.workspace > .editor-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.workspace .editor-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.workspace .editor {
+  flex: 1 1 0;
+  height: auto;
+  min-height: clamp(300px, 38vw, 372px);
 }
 
 .editor-card:focus-within {
@@ -1402,6 +1437,36 @@ html:not(.dark) .theme-option--light {
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--dt-text);
+}
+
+.output-warnings {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background: color-mix(in oklab, var(--warning) 12%, var(--card));
+  color: var(--foreground);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.output-warnings[hidden] {
+  display: none;
+}
+
+.output-warnings-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.output-warnings-list {
+  margin: 0;
+  padding-left: 18px;
 }
 
 .card-foot {
@@ -1698,6 +1763,43 @@ html:not(.dark) .theme-option--light {
   font-weight: 600;
 }
 
+.format-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 32px;
+  margin-top: 20px;
+}
+
+.format-notes .type-label {
+  color: var(--muted-foreground);
+}
+
+.format-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.format-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+
+.format-list strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.format-list code {
+  font-size: 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 /* FAQ */
 
 .faq-intro p {
@@ -1867,6 +1969,19 @@ html:not(.dark) .theme-option--light {
   .field-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .settings-foot {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .settings-foot .micro {
+    grid-column: 1 / -1;
+    justify-self: start;
+    max-width: none;
+    padding-bottom: 0;
+    text-align: left;
+  }
 }
 
 @media (max-width: 960px) {
@@ -1972,8 +2087,22 @@ html:not(.dark) .theme-option--light {
   }
 
   .settings-foot {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
     margin-top: 20px;
     padding-top: 16px;
+  }
+
+  .format-field {
+    max-width: none;
+  }
+
+  .format-notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .output-warnings {
+    padding: 12px;
   }
 
   .editor-head {

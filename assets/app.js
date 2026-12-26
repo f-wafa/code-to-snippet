@@ -1,12 +1,36 @@
 /* ------------------------------------------------------------------
    Code to Snippet
-   Converts plain code into VS Code .code-snippets JSON.
+   UI for converting plain code into editor snippets. All conversion
+   rules live in assets/convert.js, loaded just before this file.
 ------------------------------------------------------------------ */
 
 (() => {
   "use strict";
 
-  const BACKSLASH = "\\";
+  const Converter = globalThis.SnippetConvert;
+
+  const TARGET_INFO = {
+    vscode: {
+      badge: "VS Code JSON",
+      outputLabel: "Generated VS Code snippet JSON",
+      mime: "application/json",
+    },
+    sublime: {
+      badge: "Sublime snippet",
+      outputLabel: "Generated Sublime Text snippet XML",
+      mime: "application/xml",
+    },
+    jetbrains: {
+      badge: "JetBrains XML",
+      outputLabel: "Generated JetBrains live template XML",
+      mime: "application/xml",
+    },
+    luasnip: {
+      badge: "Neovim Lua",
+      outputLabel: "Generated Neovim LuaSnip snippet",
+      mime: "text/x-lua",
+    },
+  };
 
   const SAMPLE = {
     name: "Greeting function",
@@ -24,48 +48,14 @@
     ].join("\n"),
   };
 
-  // Variables VS Code understands inside a snippet body.
-  const VS_CODE_VARIABLES = new Set([
-    "TM_SELECTED_TEXT",
-    "TM_CURRENT_LINE",
-    "TM_CURRENT_WORD",
-    "TM_LINE_INDEX",
-    "TM_LINE_NUMBER",
-    "TM_FILENAME",
-    "TM_FILENAME_BASE",
-    "TM_DIRECTORY",
-    "TM_FILEPATH",
-    "RELATIVE_FILEPATH",
-    "CLIPBOARD",
-    "WORKSPACE_NAME",
-    "WORKSPACE_FOLDER",
-    "CURRENT_YEAR",
-    "CURRENT_YEAR_SHORT",
-    "CURRENT_MONTH",
-    "CURRENT_MONTH_NAME",
-    "CURRENT_MONTH_NAME_SHORT",
-    "CURRENT_DATE",
-    "CURRENT_DAY_NAME",
-    "CURRENT_DAY_NAME_SHORT",
-    "CURRENT_HOUR",
-    "CURRENT_MINUTE",
-    "CURRENT_SECOND",
-    "CURRENT_SECONDS_UNIX",
-    "CURRENT_TIMEZONE_OFFSET",
-    "RANDOM",
-    "RANDOM_HEX",
-    "UUID",
-    "BLOCK_COMMENT_START",
-    "BLOCK_COMMENT_END",
-    "LINE_COMMENT",
-  ]);
-
   const els = {
     code: document.getElementById("code-input"),
     name: document.getElementById("snippet-name"),
     prefix: document.getElementById("snippet-prefix"),
     description: document.getElementById("snippet-description"),
     scope: document.getElementById("snippet-scope"),
+    target: document.getElementById("snippet-target"),
+    targetBadge: document.getElementById("target-badge"),
     keep: document.getElementById("keep-placeholders"),
     inputGutter: document.querySelector("#input-gutter .gutter-inner"),
     inputGutterBox: document.getElementById("input-gutter"),
@@ -76,6 +66,7 @@
     outputEmpty: document.getElementById("output-empty"),
     emptyTitle: document.getElementById("empty-title"),
     emptyCopy: document.getElementById("empty-copy"),
+    outputWarnings: document.getElementById("output-warnings"),
     outputStatus: document.getElementById("output-status"),
     outputFilename: document.getElementById("output-title"),
     statusDot: document.getElementById("status-dot"),
@@ -87,121 +78,14 @@
     copyLabel: document.querySelector("#copy-output span"),
   };
 
-  let jsonText = "";
+  let outputText = "";
   let fileName = "snippet.code-snippets";
+  let outputMime = "application/json";
   let isReady = false;
   let copyTimer = null;
 
-  /* ----------------------------------------------------------------
-     Conversion helpers
-  ---------------------------------------------------------------- */
-
-  function findClosingBrace(text, start) {
-    let depth = 1;
-    for (let i = start; i < text.length; i += 1) {
-      const ch = text[i];
-      if (ch === BACKSLASH) {
-        i += 1;
-        continue;
-      }
-      if (ch === "{") {
-        depth += 1;
-      } else if (ch === "}") {
-        depth -= 1;
-        if (depth === 0) return i;
-      }
-    }
-    return -1;
-  }
-
-  function isSnippetPlaceholder(inner) {
-    // ${1}, ${1:default}, ${1|a,b|}
-    if (/^\d+/.test(inner)) return true;
-
-    // ${TM_FILENAME}, ${TM_FILENAME/(.*)/x/}, ${CLIPBOARD:...}
-    const variable = /^([A-Z][A-Z0-9_]*)/.exec(inner);
-    if (!variable || !VS_CODE_VARIABLES.has(variable[1])) return false;
-    const next = inner[variable[1].length];
-    return next === undefined || next === ":" || next === "/" || next === "|";
-  }
-
-  /**
-   * Turn one line of plain code into snippet body text.
-   * Literal backslashes are doubled and non-syntax dollars escaped,
-   * because VS Code would otherwise interpret them.
-   */
-  function toSnippetText(line, keepPlaceholders) {
-    let out = "";
-
-    for (let i = 0; i < line.length; i += 1) {
-      const ch = line[i];
-
-      if (ch === BACKSLASH) {
-        if (line[i + 1] === "$") {
-          // Plain code contains "\$": keep both characters.
-          out += BACKSLASH + BACKSLASH + BACKSLASH + "$";
-          i += 1;
-        } else {
-          out += BACKSLASH + BACKSLASH;
-        }
-        continue;
-      }
-
-      if (ch !== "$") {
-        out += ch;
-        continue;
-      }
-
-      if (!keepPlaceholders) {
-        out += BACKSLASH + "$";
-        continue;
-      }
-
-      if (line[i + 1] === "{") {
-        const end = findClosingBrace(line, i + 2);
-        if (end !== -1 && isSnippetPlaceholder(line.slice(i + 2, end))) {
-          out += line.slice(i, end + 1);
-          i = end;
-          continue;
-        }
-        out += BACKSLASH + "$";
-        continue;
-      }
-
-      const digits = /^\d+/.exec(line.slice(i + 1));
-      if (digits) {
-        out += "$" + digits[0];
-        i += digits[0].length;
-        continue;
-      }
-
-      const variable = /^[A-Z][A-Z0-9_]*/.exec(line.slice(i + 1));
-      if (variable && VS_CODE_VARIABLES.has(variable[0])) {
-        out += "$" + variable[0];
-        i += variable[0].length;
-        continue;
-      }
-
-      out += BACKSLASH + "$";
-    }
-
-    return out;
-  }
-
   function splitLines(code) {
     return code.replace(/\r\n?/g, "\n").split("\n");
-  }
-
-  function slugify(value) {
-    const slug = value
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "")
-      .slice(0, 60)
-      .replace(/-+$/g, "");
-    return slug || "snippet";
   }
 
   function plural(count, singular) {
@@ -287,6 +171,32 @@
     els.emptyCopy.textContent = copy;
   }
 
+  function renderWarnings(warnings) {
+    const box = els.outputWarnings;
+    if (!box) return;
+
+    if (!warnings || warnings.length === 0) {
+      box.hidden = true;
+      box.replaceChildren();
+      return;
+    }
+
+    const title = document.createElement("strong");
+    title.className = "output-warnings-title";
+    title.textContent = plural(warnings.length, "format note");
+
+    const list = document.createElement("ul");
+    list.className = "output-warnings-list";
+    for (const warning of warnings) {
+      const item = document.createElement("li");
+      item.textContent = warning.message;
+      list.appendChild(item);
+    }
+
+    box.replaceChildren(title, list);
+    box.hidden = false;
+  }
+
   /* ----------------------------------------------------------------
      Main render
   ---------------------------------------------------------------- */
@@ -300,6 +210,8 @@
     const description = els.description.value.trim();
     const scope = els.scope.value;
     const keepPlaceholders = els.keep.checked;
+    const target = TARGET_INFO[els.target.value] ? els.target.value : "vscode";
+    const targetInfo = TARGET_INFO[target];
 
     const codeLines = splitLines(code);
     const inputLineCount = code === "" ? 1 : codeLines.length;
@@ -309,28 +221,44 @@
     const hasCode = code.trim().length > 0;
     isReady = Boolean(hasCode && name && prefix);
 
-    fileName = `${slugify(name || "snippet")}.code-snippets`;
-    els.outputFilename.textContent = fileName;
-    els.outputFilename.title = fileName;
+    els.targetBadge.textContent = targetInfo.badge;
+    els.outputCode.setAttribute("aria-label", targetInfo.outputLabel);
 
     if (isReady) {
-      const body = codeLines.map((line) => toSnippetText(line, keepPlaceholders));
-      const snippet = { prefix, body };
-      if (description) snippet.description = description;
-      if (scope) snippet.scope = scope;
-
-      const file = {};
-      file[name] = snippet;
-      jsonText = `${JSON.stringify(file, null, 2)}\n`;
+      const result = Converter.convert({
+        code,
+        name,
+        prefix,
+        description,
+        scope,
+        keepPlaceholders,
+        target,
+      });
+      outputText = result.text;
+      fileName = result.filename;
+      outputMime = result.mime;
+      renderWarnings(result.warnings);
     } else {
-      jsonText = "";
+      outputText = "";
+      fileName = Converter.filenameFor(name || "snippet", target);
+      outputMime = targetInfo.mime;
+      renderWarnings([]);
     }
 
-    if (jsonText) {
-      els.outputCode.innerHTML = highlightJson(jsonText);
-      renderGutter(els.outputGutter, splitLines(jsonText.slice(0, -1)).length);
+    els.outputFilename.textContent = fileName;
+    els.outputFilename.title = fileName;
+    els.download.setAttribute("aria-label", `Download ${fileName}`);
+
+    if (outputText) {
+      if (target === "vscode") {
+        els.outputCode.innerHTML = highlightJson(outputText);
+      } else {
+        // Non-JSON formats can echo markup from the user's code; keep it as text.
+        els.outputCode.textContent = outputText;
+      }
+      renderGutter(els.outputGutter, splitLines(outputText.slice(0, -1)).length);
     } else {
-      els.outputCode.innerHTML = "";
+      els.outputCode.textContent = "";
       renderGutter(els.outputGutter, 0);
     }
 
@@ -390,23 +318,23 @@
     return copied;
   }
 
-  async function copyJson() {
-    if (!isReady || !jsonText) return;
+  async function copyOutput() {
+    if (!isReady || !outputText) return;
 
     let copied = false;
     if (navigator.clipboard && window.isSecureContext) {
       try {
-        await navigator.clipboard.writeText(jsonText);
+        await navigator.clipboard.writeText(outputText);
         copied = true;
       } catch {
-        copied = fallbackCopy(jsonText);
+        copied = fallbackCopy(outputText);
       }
     } else {
-      copied = fallbackCopy(jsonText);
+      copied = fallbackCopy(outputText);
     }
 
     if (!copied) {
-      setStatus("Copy failed. Select the JSON and copy it manually.", "error");
+      setStatus("Copy failed. Select the output and copy it manually.", "error");
       return;
     }
 
@@ -421,9 +349,9 @@
   }
 
   function downloadFile() {
-    if (!isReady || !jsonText) return;
+    if (!isReady || !outputText) return;
 
-    const blob = new Blob([jsonText], { type: "application/json;charset=utf-8" });
+    const blob = new Blob([outputText], { type: `${outputMime};charset=utf-8` });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -440,6 +368,7 @@
     els.prefix.value = SAMPLE.prefix;
     els.description.value = SAMPLE.description;
     els.scope.value = SAMPLE.scope;
+    els.target.value = "vscode";
     els.keep.checked = true;
     els.code.scrollTop = 0;
     els.outputViewport.scrollTop = 0;
@@ -565,6 +494,7 @@
   els.prefix.addEventListener("input", update);
   els.description.addEventListener("input", update);
   els.scope.addEventListener("change", update);
+  els.target.addEventListener("change", update);
   els.keep.addEventListener("change", update);
 
   els.code.addEventListener("scroll", () => {
@@ -585,13 +515,13 @@
   document.addEventListener("keydown", (event) => {
     if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
       event.preventDefault();
-      copyJson();
+      copyOutput();
     }
   });
 
   els.loadExample.addEventListener("click", loadExample);
   els.clear.addEventListener("click", clearCode);
-  els.copy.addEventListener("click", copyJson);
+  els.copy.addEventListener("click", copyOutput);
   els.download.addEventListener("click", downloadFile);
 
   /* ----------------------------------------------------------------
