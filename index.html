@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Code to Snippet: plain code into VS Code snippets</title>
-  <meta name="description" content="Convert plain code into a ready-to-use VS Code snippet. Set a name, prefix, and language scope, then copy the JSON or download a .code-snippets file. Runs entirely in your browser.">
+  <title>Code to Snippet: plain code into VS Code, Sublime Text, JetBrains, and Neovim snippets</title>
+  <meta name="description" content="Convert plain code into a ready-to-use snippet for VS Code, Sublime Text, JetBrains IDEs, or Neovim LuaSnip. Set a name, prefix, and language scope, then copy or download the file. Runs entirely in your browser.">
   <link rel="canonical" href="https://f-wafa.github.io/code-to-snippet/">
   <meta name="theme-color" id="theme-color" content="#141517">
   <meta name="color-scheme" content="dark light">
@@ -22,8 +22,8 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Code to Snippet">
-  <meta property="og:title" content="Code to Snippet: plain code into VS Code snippets">
-  <meta property="og:description" content="Convert plain code into a ready-to-use VS Code snippet. Add a name, prefix, and scope, then copy the JSON or download the .code-snippets file. Everything runs locally in your browser.">
+  <meta property="og:title" content="Code to Snippet: plain code into VS Code, Sublime Text, JetBrains, and Neovim snippets">
+  <meta property="og:description" content="Convert plain code into a ready-to-use snippet for VS Code, Sublime Text, JetBrains IDEs, or Neovim LuaSnip. Add a name, prefix, and scope, then copy or download the file. Everything runs locally in your browser.">
   <meta property="og:url" content="https://f-wafa.github.io/code-to-snippet/">
   <meta property="og:image" content="https://f-wafa.github.io/code-to-snippet/assets/og-image.png">
   <meta property="og:image:secure_url" content="https://f-wafa.github.io/code-to-snippet/assets/og-image.png">
@@ -35,8 +35,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Code to Snippet: plain code into VS Code snippets">
-  <meta name="twitter:description" content="Convert plain code into a ready-to-use VS Code snippet. Add a name, prefix, and scope, then copy the JSON or download the .code-snippets file. Everything runs locally in your browser.">
+  <meta name="twitter:title" content="Code to Snippet: plain code into VS Code, Sublime Text, JetBrains, and Neovim snippets">
+  <meta name="twitter:description" content="Convert plain code into a ready-to-use snippet for VS Code, Sublime Text, JetBrains IDEs, or Neovim LuaSnip. Add a name, prefix, and scope, then copy or download the file. Everything runs locally in your browser.">
   <meta name="twitter:image" content="https://f-wafa.github.io/code-to-snippet/assets/og-image.png">
   <meta name="twitter:image:alt" content="Code to Snippet: the headline “Plain code in. Snippet out.” beside a machined titanium panel showing a generated .code-snippets file.">
 
@@ -89,7 +89,7 @@
     <section class="container masthead" aria-labelledby="page-title">
       <div class="masthead-copy">
         <h1 class="type-display" id="page-title">Plain code in.<br>Snippet out.</h1>
-        <p class="lede">Paste your code, give it a name and prefix, and get a ready-to-use VS Code snippet file. Everything runs locally in your browser.</p>
+        <p class="lede">Paste your code, give it a name and prefix, and get a ready-to-use snippet for VS Code, Sublime Text, JetBrains IDEs, or Neovim. Everything runs locally in your browser.</p>
       </div>
 
       <aside class="faceplate" aria-label="Unit specification">
@@ -106,7 +106,7 @@
         </div>
         <dl class="faceplate-specs">
           <div><dt>Input</dt><dd>Plain code, any language</dd></div>
-          <div><dt>Output</dt><dd>.code-snippets JSON</dd></div>
+          <div><dt>Output</dt><dd>VS Code, Sublime, JetBrains, Neovim</dd></div>
           <div><dt>Runtime</dt><dd>This browser tab</dd></div>
           <div><dt>Network</dt><dd>None</dd></div>
         </dl>
@@ -129,7 +129,7 @@
           </div>
           <div class="card-meta">
             <span class="part-code">CTS-110</span>
-            <span class="badge badge-outline">VS Code JSON</span>
+            <span class="badge badge-outline" id="target-badge">VS Code JSON</span>
           </div>
         </header>
 
@@ -192,12 +192,26 @@
         </div>
 
         <div class="settings-foot">
+          <div class="field format-field">
+            <label for="snippet-target">Format</label>
+            <div class="select-shell">
+              <select class="input select" id="snippet-target">
+                <option value="vscode" selected>VS Code (.code-snippets)</option>
+                <option value="sublime">Sublime Text (.sublime-snippet)</option>
+                <option value="jetbrains">JetBrains IDEs (.xml)</option>
+                <option value="luasnip">Neovim – LuaSnip (.lua)</option>
+              </select>
+              <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </div>
+          </div>
           <label class="toggle">
             <input id="keep-placeholders" type="checkbox" checked>
             <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
-            <span class="toggle-text">Keep VS Code placeholders <span class="hint">$1, ${1:name}</span></span>
+            <span class="toggle-text">Keep placeholders <span class="hint">$1, ${1:name}</span></span>
           </label>
-          <p class="micro">Turn this off to treat every <code>$</code> as literal text.</p>
+          <p class="micro">Turn this off to treat every <code>$</code> as literal text in the output.</p>
         </div>
       </article>
 
@@ -232,14 +246,14 @@
               <h2 class="type-h3 file-name" id="output-title">greeting-function.code-snippets</h2>
             </div>
             <div class="head-actions">
-              <button class="btn btn-secondary" id="copy-output" type="button" disabled aria-label="Copy snippet JSON">
+              <button class="btn btn-secondary" id="copy-output" type="button" disabled aria-label="Copy snippet output">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true">
                   <rect x="8.5" y="8.5" width="11" height="11" rx="2"/>
                   <path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/>
                 </svg>
                 <span>Copy</span>
               </button>
-              <button class="btn btn-primary" id="download-output" type="button" disabled aria-label="Download .code-snippets file">
+              <button class="btn btn-primary" id="download-output" type="button" disabled aria-label="Download snippet file">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 4v11"/>
                   <path d="m7.5 10.5 4.5 4.5 4.5-4.5"/>
@@ -261,6 +275,7 @@
               </div>
             </div>
           </div>
+          <div class="output-warnings" id="output-warnings" role="status" aria-live="polite" hidden></div>
           <footer class="card-foot">
             <span class="status" id="output-status" aria-live="polite">Ready to copy or download.</span>
             <span class="foot-hint">Ctrl/⌘ + Enter to copy</span>
@@ -285,10 +300,10 @@
       </div>
       <div class="split split--5-7">
         <div class="procedure-intro">
-          <h2 class="type-h2" id="how-title">From clipboard to command palette.</h2>
+          <h2 class="type-h2" id="how-title">From clipboard to completion.</h2>
           <div class="install-note">
             <span class="type-label">Install path</span>
-            <p>In VS Code, open the Command Palette and run <strong>Preferences: Configure User Snippets</strong> to add it.</p>
+            <p>Save each file where its editor looks for snippets. The <strong>Formats</strong> reference lists the path for VS Code, Sublime Text, JetBrains IDEs, and LuaSnip.</p>
           </div>
         </div>
         <ol class="procedure">
@@ -303,14 +318,14 @@
             <span class="procedure-num" aria-hidden="true">02</span>
             <div>
               <h3 class="type-h3">Describe the snippet</h3>
-              <p>Choose a name, the prefix you will type in VS Code, and an optional language scope.</p>
+              <p>Choose a name, the prefix you will type in your editor, an optional language scope, and the output format.</p>
             </div>
           </li>
           <li>
             <span class="procedure-num" aria-hidden="true">03</span>
             <div>
               <h3 class="type-h3">Copy or download</h3>
-              <p>Paste the JSON into your user snippets, or save the <code>.code-snippets</code> file and keep it with your setup.</p>
+              <p>Copy the generated file text, or download it with the right extension for VS Code, Sublime Text, JetBrains IDEs, or Neovim LuaSnip.</p>
             </div>
           </li>
         </ol>
@@ -325,12 +340,13 @@
       </div>
       <div class="reference-head">
         <h2 class="type-h2" id="reference-title">Placeholder and escaping reference.</h2>
-        <p>Useful when “Keep placeholders” is on. Plain <code>$</code> characters are escaped automatically, so jQuery, PHP, and template literals keep working.</p>
+        <p>Useful when “Keep placeholders” is on. Plain <code>$</code> characters are escaped automatically, so jQuery, PHP, and template literals keep working. The Formats tab shows how each output target represents placeholders, dollars, and scopes.</p>
       </div>
 
       <div class="tabs" role="tablist" aria-label="Reference tables">
         <button class="tab" id="tab-placeholders" type="button" role="tab" aria-selected="true" aria-controls="panel-placeholders" tabindex="0">Placeholders</button>
         <button class="tab" id="tab-escaping" type="button" role="tab" aria-selected="false" aria-controls="panel-escaping" tabindex="-1">Escaping</button>
+        <button class="tab" id="tab-formats" type="button" role="tab" aria-selected="false" aria-controls="panel-formats" tabindex="-1">Formats</button>
       </div>
 
       <div class="tab-panel" id="panel-placeholders" role="tabpanel" aria-labelledby="tab-placeholders" tabindex="0">
@@ -340,7 +356,7 @@
               <tr>
                 <th scope="col">Token</th>
                 <th scope="col">Type</th>
-                <th scope="col">What VS Code does</th>
+                <th scope="col">What it does</th>
               </tr>
             </thead>
             <tbody>
@@ -393,7 +409,7 @@
               <tr>
                 <td><code>${name}</code></td>
                 <td><code>\${name}</code></td>
-                <td>Not a tab stop or VS Code variable, so it is escaped.</td>
+                <td>Not a tab stop or snippet variable, so it is escaped.</td>
               </tr>
               <tr>
                 <td><code>$1</code></td>
@@ -403,7 +419,69 @@
             </tbody>
           </table>
         </div>
-        <p class="panel-note">Turn off <strong>Keep VS Code placeholders</strong> to escape every dollar sign.</p>
+        <p class="panel-note">Turn off <strong>Keep placeholders</strong> to escape every dollar sign.</p>
+      </div>
+
+      <div class="tab-panel" id="panel-formats" role="tabpanel" aria-labelledby="tab-formats" tabindex="0" hidden>
+        <div class="table-wrap" role="region" aria-label="Output format comparison" tabindex="0">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Format</th>
+                <th scope="col">Placeholders</th>
+                <th scope="col">Literal $</th>
+                <th scope="col">Variables</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>VS Code</strong> <code>.code-snippets</code></td>
+                <td><code>$1</code>, <code>${1:name}</code>, <code>${1|a,b|}</code>, <code>$0</code></td>
+                <td><code>\$</code></td>
+                <td>All VS Code variables, such as <code>$TM_FILENAME</code> and <code>$CLIPBOARD</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Sublime Text</strong> <code>.sublime-snippet</code></td>
+                <td>Same as VS Code.</td>
+                <td><code>\$</code></td>
+                <td>TextMate subset: <code>TM_FILENAME</code>, <code>TM_FILEPATH</code>, <code>TM_LINE_NUMBER</code>, and five more.</td>
+              </tr>
+              <tr>
+                <td><strong>JetBrains IDEs</strong> <code>.xml</code></td>
+                <td><code>$P1$</code>, <code>$P2$</code>, … and <code>$END$</code>.</td>
+                <td><code>$$</code></td>
+                <td>Filename, path, line, clipboard, and common date parts, written as <code>$V_*$</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Neovim LuaSnip</strong> <code>.lua</code></td>
+                <td>Same as VS Code.</td>
+                <td><code>\$</code></td>
+                <td><code>TM_*</code> variables: filename, path, line, selection, and more.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="panel-note">You still write plain code with <code>$1</code> and <code>$TM_FILENAME</code>; the converter translates them for the target. Anything a format cannot represent is kept as literal text and listed in a short note under the output, for example a JetBrains choice placeholder.</p>
+        <div class="format-notes">
+          <div>
+            <h3 class="type-label">Install paths</h3>
+            <ul class="format-list">
+              <li><strong>VS Code</strong> Open the Command Palette and run <strong>Preferences: Configure User Snippets</strong>, or save the <code>.code-snippets</code> file in your snippets folder.</li>
+              <li><strong>Sublime Text</strong> Save the <code>.sublime-snippet</code> file in <code>Packages/User</code> (Preferences → Browse Packages).</li>
+              <li><strong>JetBrains IDEs</strong> Open <strong>Settings → Editor → Live Templates</strong>, use the gear menu to import the <code>.xml</code> file, then enable the <strong>Code to Snippet</strong> group.</li>
+              <li><strong>Neovim LuaSnip</strong> Save the <code>.lua</code> file in a snippets folder and load it with <code>require("luasnip.loaders.from_lua").load({ paths = "…" })</code>.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="type-label">Scope behaviour</h3>
+            <ul class="format-list">
+              <li><strong>VS Code</strong> Writes your choice to the snippet's <code>scope</code>; “All languages” omits it.</li>
+              <li><strong>Sublime Text</strong> Maps the language to a TextMate selector. Vue and Svelte have no mapping, so the <code>&lt;scope&gt;</code> tag is omitted and noted.</li>
+              <li><strong>JetBrains IDEs</strong> Picks a matching live template context such as <code>JAVA_SCRIPT</code> or <code>CSS</code>; other languages fall back to <code>OTHER</code>.</li>
+              <li><strong>Neovim LuaSnip</strong> The scope is not written to the file; use LuaSnip conditions if you need to limit where it expands.</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -424,14 +502,21 @@
               <span>Where do I put the generated file?</span>
               <span class="faq-icon" aria-hidden="true"></span>
             </summary>
-            <p>Save the downloaded <code>.code-snippets</code> file in your VS Code snippets folder, or open the Command Palette and run <strong>Preferences: Configure User Snippets</strong>. You can paste the JSON into an existing snippet file as well.</p>
+            <p>It depends on the format. VS Code reads <code>.code-snippets</code> from its snippets folder (Command Palette: <strong>Preferences: Configure User Snippets</strong>); Sublime Text reads <code>.sublime-snippet</code> from <code>Packages/User</code>; JetBrains IDEs import live templates from <strong>Settings → Editor → Live Templates</strong>; and LuaSnip loads <code>.lua</code> files through its <code>from_lua</code> loader. The Formats reference tab lists each path.</p>
           </details>
           <details class="faq-item">
             <summary>
               <span>Why is my dollar sign escaped?</span>
               <span class="faq-icon" aria-hidden="true"></span>
             </summary>
-            <p>VS Code uses <code>$</code> for tab stops and variables. The converter escapes dollars that are not snippet syntax, so code such as <code>$('.item')</code> or <code>${name}</code> stays intact. Turn off “Keep placeholders” to escape every dollar sign.</p>
+            <p>Snippet engines use <code>$</code> for tab stops and variables. The converter escapes dollars that are not snippet syntax, so code such as <code>$('.item')</code> or <code>${name}</code> stays intact. JetBrains live templates use <code>$$</code> for a literal dollar. Turn off “Keep placeholders” to escape every dollar sign.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Does it work with editors other than VS Code?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <p>Yes. Choose a format in Snippet details to get a Sublime Text <code>.sublime-snippet</code>, a JetBrains live template <code>.xml</code>, or a Neovim LuaSnip <code>.lua</code> file. If a construct is not supported by that editor, it is kept as literal text and a note appears under the output.</p>
           </details>
           <details class="faq-item">
             <summary>
@@ -467,6 +552,7 @@
     </div>
   </footer>
 
+  <script src="assets/convert.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>
